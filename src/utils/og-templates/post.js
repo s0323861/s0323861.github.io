@@ -2,6 +2,7 @@ import satori from "satori";
 // import { html } from "satori-html";
 import { SITE } from "@/config";
 import loadGoogleFonts from "../loadGoogleFont";
+import loadEmojiImages from "./loadEmojiImages";
 
 // const markup = html`<div
 //       style={{
@@ -221,6 +222,7 @@ export default async post => {
       width: 1200,
       height: 630,
       embedFont: true,
+      graphemeImages: await loadEmojiImages(post.data.title + post.data.author + SITE.title),
       fonts: await loadGoogleFonts(
         post.data.title + post.data.author + SITE.title + "by"
       ),

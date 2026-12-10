@@ -1,6 +1,7 @@
 import satori from "satori";
 import { SITE } from "@/config";
 import loadGoogleFonts from "../loadGoogleFont";
+import loadEmojiImages from "./loadEmojiImages";
 
 export default async () => {
   return satori(
@@ -122,6 +123,7 @@ export default async () => {
       width: 1200,
       height: 630,
       embedFont: true,
+      graphemeImages: await loadEmojiImages(SITE.title + SITE.desc + SITE.website),
       fonts: await loadGoogleFonts(SITE.title + SITE.desc + SITE.website),
     }
   );
